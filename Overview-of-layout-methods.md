@@ -2,7 +2,7 @@
 
 ### Element size
 
-Some layouts allow the elements to determine their size. Others layouts try to take over the sizing, but generally allow for a minimum width/height to be set.
+Some layouts allow the elements to determine their size. Others layouts try to take over the sizing, but generally allow for a minimum width/height to be set. Other attributes are flex, pack, and alignment.
 
 ### Examples
 
@@ -17,12 +17,15 @@ Some layouts allow the elements to determine their size. Others layouts try to t
 A layout could be a container widget. Or just something that is associated with a widget ... Layouts should allow other layouts as elements.
 
 
-# Layouts
+# Layout methods in widget toolkits
 
 ### Free layout (wx, Qt)
 
 Absolute positioning
 
+### Constrained layout (ENAML)
+
+Using a complex syntax (at least on first view) one has a great flexibility to define layouts. ENAML also has vbox and hbox layout for convenience.
 
 ### Flow layout (Java)
 
@@ -83,3 +86,6 @@ To turn all buttons off if one is turned on (for radio buttons)
 ### Tabs
 
 Tabs can be seen as sort of layout (in z-dimension, sort if). Java has CardLayout. QStackedLayout in Qt. Called deck in xul.
+
+
+# What can we do in HTML
