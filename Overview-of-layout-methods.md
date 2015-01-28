@@ -6,7 +6,11 @@ Some layouts allow the elements to determine their size. Others layouts try to t
 
 ### Examples
 
-* http://docs.oracle.com/javase/tutorial/uiswing/layout/visual.html
+* Java - http://docs.oracle.com/javase/tutorial/uiswing/layout/visual.html
+* Qt - http://qt-project.org/doc/qt-4.8/layout.html
+* wx - http://qt-project.org/doc/qt-4.8/layout.html
+* xul - https://developer.mozilla.org/en-US/docs/Mozilla/Tech/XUL/Tutorial/Grids
+
 
 ### Widget or not
 
