@@ -15,6 +15,11 @@ A layout could be a container widget. Or just something that is associated with 
 
 # Layouts
 
+### Free layout (wx, Qt)
+
+Absolute positioning
+
+
 ### Flow layout (Java)
 
 Places elements horizontally until it no longer fits, in which case it goes to the next "line".
@@ -23,17 +28,17 @@ Places elements horizontally until it no longer fits, in which case it goes to t
 
 Has 5 spaces: 1 center and the 4 borders. The center element gets as much space as possible, reducing the borders to their minimal size.
 
-### Box layout (Java, Qt)
+### Box layout (Java, Qt, xul)
 
 Place elements either vertically or horizontally, dividing the available space equally among the elements, subject to elements that need more space. May also use an alignment property of elements instead of making each element take up the full width/height. This is only done if the maximum width is too small. And in some implementation also if the alignments are not all equal.
 
 Can also add empty space (Filler in Java, spacing in Qt).
 
-On Qt, there is also the stretch parameter, used to influence the relative space of each element.
+On Qt, there is also the stretch parameter (flex in xul), used to influence the relative space of each element. In xul, the pack parameter defines alignment of the batch when the container is larger than the combined max sizes. Xul also has the align parameter for the opposite dimension.
 
 Java also has GroupLayout, which seems to do something similar.
 
-### Grid layout (Java, Qt, etc.)
+### Grid layout (Java, Qt, xul, etc.)
 
 Very flexible layout in a grid. Elements can occupy one cell, or multiple. Java has a simple GridLayout and a more complex/flexible GridBagLayout.
 
@@ -53,9 +58,15 @@ In a free-form layout, elements can be placed relative to each-other via an anch
 
 
 
-
-
 # Not really layouts
+
+### Splitter
+
+Be able to grab the divider between two widgets.
+
+### Dock widgets (Qt)
+
+Like Qt's mainwindow has. Fancy!
 
 ### Group box (Qt)
 
@@ -67,4 +78,4 @@ To turn all buttons off if one is turned on (for radio buttons)
 
 ### Tabs
 
-Tabs can be seen as sort of layout (in z-dimension, sort if). Java has CardLayout. QStackedLayout in Qt.
+Tabs can be seen as sort of layout (in z-dimension, sort if). Java has CardLayout. QStackedLayout in Qt. Called deck in xul.
