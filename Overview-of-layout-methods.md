@@ -63,7 +63,7 @@ In a free-form layout, elements can be placed relative to each-other via an anch
 
 ### Visvis method
 
-
+Each element has a `pos` and a `size`, relative to the parent element. If either is smaller than 1, it represents that value * width/height of the parent element. If a value is smaller than 0, it is the position from the end, or the width/height minus that amount.
 
 # Not really layouts
 
@@ -88,4 +88,32 @@ To turn all buttons off if one is turned on (for radio buttons)
 Tabs can be seen as sort of layout (in z-dimension, sort if). Java has CardLayout. QStackedLayout in Qt. Called deck in xul.
 
 
+
 # What can we do in HTML
+
+HTML is historically a flow-oriented layout system. In the old days, tables were used for layout. Then we got `float`, which helped with getting content out of the flow. But still, things are very much flow-oriented. Now there is `display: flex`, which is rather new but looks promising. Also `display: grid`, but that's too novel at this point.
+
+To implement a free layout:
+
+* `positionL absolute`
+
+
+To implement a flow layout:
+
+* Use `float:left`. Add some css/js to stretch all items to the same height
+* Use `display: flex` with `wrap`.
+
+To implement a box layout:
+
+* Use a table
+* Use `display: flex`
+* Use `position: absolute` and use JS to position and size all widgets appropriately
+* Use a JS lib like Jqueryui, or Jquery-simplegui, or one of the 100ths of others :/
+
+To implement a grid layout:
+
+* Use a table
+* JS
+
+
+
