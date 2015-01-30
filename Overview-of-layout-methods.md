@@ -95,7 +95,7 @@ HTML is historically a flow-oriented layout system. In the old days, tables were
 
 To implement a free layout:
 
-* `positionL absolute`
+* `position: absolute`
 
 
 To implement a flow layout:
@@ -105,7 +105,7 @@ To implement a flow layout:
 
 To implement a box layout:
 
-* Use a table -> is frowned upon by css purists, but it works.
+* Use a table -> is frowned upon by css purists, but it works well! Only need a bit of JS to set the % width's/heights of the cells from the flex factors. Only each time an element is added.
 * With `display: inline-block` and `whitespace: nowrap`. -> Arg with implicit spaces.
 * Use `display: flex` -> still new, does not work on e.g. QtWebkit
 * Use `position: absolute` and use JS to position and size all widgets appropriately -> work
