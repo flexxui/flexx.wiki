@@ -105,10 +105,11 @@ To implement a flow layout:
 
 To implement a box layout:
 
-* Use a table
-* Use `display: flex`
-* Use `position: absolute` and use JS to position and size all widgets appropriately
-* Use a JS lib like Jqueryui, or Jquery-simplegui, or one of the 100ths of others :/
+* Use a table -> is frowned upon by css purists, but it works.
+* With `display: inline-block` and `whitespace: nowrap`. -> Arg with implicit spaces.
+* Use `display: flex` -> still new, does not work on e.g. QtWebkit
+* Use `position: absolute` and use JS to position and size all widgets appropriately -> work
+* Use a JS lib like Jqueryui, or Jquery-simplegui, or one of the 100ths of others -> :/
 
 To implement a grid layout:
 
