@@ -8,10 +8,11 @@
 
 ## Topical
 
-* Properties where they make sense
+* Properties where they make sense. Or traitlets?
 * Methods should have a verb as the first word
 * Enums as class members created with `STATUS = create_enum('PENDING', 'CONNECTED', 'CLOSED')`
 * Avoid meta classes and other overly-fancy features
+* Docstring in numpy or google format?
 
 ## Syntax
 
