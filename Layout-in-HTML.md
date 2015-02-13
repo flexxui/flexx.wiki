@@ -1,12 +1,12 @@
-For an overview of existing layout method see [this page](Overview-of-layout-methods).
+For an overview of existing layout method see [this page](Overview-of-layout-methods). Here is some informations on doing layout in HTML. What can we do, and in what ways can we do it.
 
 ## What can we do in HTML
 
-HTML is historically a flow-oriented layout system. In the old days, tables were used for layout. Then we got `float`, which helped with getting some content out of the flow. But still, things are very much flow-oriented by default. Now there is `display: flex`, which looks promising but is rather new. Also `display: grid`, but that's too novel at this point.
+HTML is historically a flow-oriented layout system. In the old days, tables were used for layout. Then we got `float`, which helped with getting some content out of the flow. But still, things are very much flow-oriented by default. Now there is `display: flex`, which looks promising but is rather new. Also `display: grid`, but that's too novel at this point. You can always position the elements directly (css `position: absolute`) via CSS. It is more work, but it gives you all the flexibility.
 
 ## Two types of layouts
 
-There are essentially two types of layouts: the automatic and the manual layout. Automatic layout's (like vbox, hbox and grid) need to achieve good sizing of the elements without any user intervention (subject to the rules provides by the user).  It is important that the layout is aware of the minimal size of a widget, so that widgets don't "collapse"; the non-flex elements should get the space they need, and the flex elements the remaining space, subject to their flex factors. 
+There are essentially two types of layouts: the *automatic layout* and the *manual layout*. Automatic layout's (like vbox, hbox and grid) need to achieve good sizing of the elements without any user intervention (subject to the rules provides by the user).  It is important that the layout is aware of the minimal size of a widget, so that widgets don't "collapse"; the non-flex elements should get the space they need, and the flex elements the remaining space, subject to their flex factors. 
 
 In manual layouts (like splitter and dock widgets) the elements are manually resized and repositioned by the user. Changes in parents size will simply scale for all elements. In this case the layout does not have to be aware of a minimal sensible size for the elements. Some systems do though, and may prevent the user from making a widget smaller. Not sure if this is a good thing or simply annoying.
 
