@@ -1,5 +1,7 @@
 # Intro
 
+This page provides an overview of existing layout methods, used by a variety of layout systems. We won't need all of these. We need a good selection.
+
 ### Element size
 
 Some layouts allow elements to determine their size. Others layouts try to take over the sizing, but generally allow for a minimum width/height to be set. Other attributes are flex, pack, and alignment.
