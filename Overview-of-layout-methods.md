@@ -1,10 +1,6 @@
+This page provides an overview of existing layout methods, used by a variety of layout systems. 
+
 # Intro
-
-This page provides an overview of existing layout methods, used by a variety of layout systems. We won't need all of these. We need a good selection.
-
-### Element size
-
-Some layouts allow elements to determine their size. Others layouts try to take over the sizing, but generally allow for a minimum width/height to be set. Other attributes are flex, pack, and alignment.
 
 ### Examples layout systems
 
@@ -17,6 +13,10 @@ Some layouts allow elements to determine their size. Others layouts try to take 
 ### Widget or not
 
 A layout could be a container widget. Or just something that is associated with a widget ... Layouts should allow other layouts as elements.
+
+### Element size
+
+Some layouts allow elements to determine their own size. Others layouts try to take over the sizing, but generally allow for a minimum width/height to be set. 
 
 
 # Layout methods in widget toolkits
@@ -44,7 +44,7 @@ Place elements either vertically or horizontally, dividing the available space e
 
 Can also add empty space (Filler in Java, spacing in Qt).
 
-On Qt, there is also the stretch parameter (flex in xul), used to influence the relative space of each element. In xul, the pack parameter defines alignment of the batch when the container is larger than the combined max sizes. Xul also has the align parameter for the opposite dimension.
+On Qt, there is also the stretch parameter (*flex* in xul), used to influence the relative space of each element. In xul, the *pack* parameter defines alignment of the batch when the container is larger than the combined max sizes. Xul also has the *align* parameter for the opposite dimension.
 
 Java also has GroupLayout, which seems to do something similar.
 
