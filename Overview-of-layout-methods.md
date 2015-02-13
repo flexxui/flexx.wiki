@@ -65,8 +65,6 @@ In a free-form layout, elements can be placed relative to each-other via an anch
 
 Each element has a `pos` and a `size`, relative to the parent element. If either is smaller than 1, it represents that value * width/height of the parent element. If a value is smaller than 0, it is the position from the end, or the width/height minus that amount.
 
-# Not really layouts
-
 ### Splitter
 
 Be able to grab the divider between two widgets.
@@ -74,6 +72,9 @@ Be able to grab the divider between two widgets.
 ### Dock widgets (Qt)
 
 Like Qt's mainwindow has. Fancy!
+
+
+# Not really layouts
 
 ### Group box (Qt)
 
@@ -92,6 +93,10 @@ Tabs can be seen as sort of layout (in z-dimension, sort if). Java has CardLayou
 # What can we do in HTML
 
 HTML is historically a flow-oriented layout system. In the old days, tables were used for layout. Then we got `float`, which helped with getting content out of the flow. But still, things are very much flow-oriented. Now there is `display: flex`, which is rather new but looks promising. Also `display: grid`, but that's too novel at this point.
+
+There are essentially two types of layouts: the automatic and the manual layout. Automatic layout's like vbox, hbox and grid need to achieve good sizing of the elements without any user intervention (subject to the rules provides by the user).  It is important that the layout is aware of the minimal size of a widget, so that widgets don't "collapse"; the non-flex elements should get the space they need, and the flex elements the remaining space, subject to their flex factors. 
+
+In manual layouts (like splitter and dock widgets) the elements are manually resized and repositioned by the user. Changes in parents size will simply scale for all elements. In this case the layout does not have to be aware of a minimal sensible size for the elements. Some systems do though, and may prevent the user from making a widget smaller. This can be a feature, but also be annoying.
 
 To implement a free layout:
 
