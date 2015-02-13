@@ -18,8 +18,9 @@ Rendering stuff to `<canvas>` *would* be interesting for special widgets though.
 
 ## Layouts that we need
 
-certainly: vbox, hbox, form, grid, dockwidget, splitter, freeform/asbolute
-probably also: flow layout (because we're in HTML!)
+* automatic layouts: vbox, hbox, form, grid, freeform/asbolute
+* manual layouts: dockwidget, splitter
+* probably also: flow layout (because we're in HTML!)
 
 
 ### To implement a box layout:
