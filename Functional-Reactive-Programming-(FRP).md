@@ -56,6 +56,8 @@ Thinking of messages as signals quickly leads to having some sort of *nodes* tha
 
 In the graph above, the signals/streams are the lines between the nodes. The nodes are "operators" on the signals, usually in the form of a function (either predefined or custom). These nodes are also called "conductors" (shiny), or ...
 
+This is also referred to as dataflow programming, although dataflow programming is not necessarily RP.
+
 ### The *Functional* in FRP
 
 The "Functional" in the term FRP refers to applying functional programming concepts to these signals: e.g. map, reduce, accumulate, filter, etc.
