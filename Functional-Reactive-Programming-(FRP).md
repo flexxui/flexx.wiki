@@ -13,8 +13,8 @@ The idea of FRP is around for decades. If it's so great, why is not used everywh
 
 ### General resources
 
-* http://www.reactivemanifesto.org/ - is a call to make apps "reactive": responsive, resilient, elastic, message driven, asynchronous. The aim is to make apps scale better and have a pleasant user experience even if a system is under stress. No details on what it looks like though. Also the [part on message driven vs message driven](http://www.reactivemanifesto.org/glossary#Message-Driven) is rather vague.
-* FRP is rather a buzz word, and [some people say](http://www.dbj.org/2011/01/28/reactive-programming-in-javascript/) it's nothing new.
+* http://www.reactivemanifesto.org/ - is a call to make apps "reactive".
+* Some people [say it's overrated](http://www.dbj.org/2011/01/28/reactive-programming-in-javascript/).
 * [This](https://gist.github.com/staltz/868e7e9bc2a7b8c1f754) provides a useful overview.
 
 ### Implementations of FRP
@@ -29,7 +29,9 @@ The idea of FRP is around for decades. If it's so great, why is not used everywh
 
 ## What is it?
 
-Some quotes:
+The *reactive manifesto* wants apps to be responsive, resilient, elastic, message driven, asynchronous. The aim is to make apps scale better and have a pleasant user experience even if a system is under stress. No details on what it looks like though. Also the [part on message driven vs message driven](http://www.reactivemanifesto.org/glossary#Message-Driven) is rather vague.
+
+Some quotes then:
 
 * "Reactive programming is programming with asynchronous data streams"
 * Escher: "Reactive programming is a style of talking about event-driven programs in terms of streams of data."
