@@ -137,7 +137,11 @@ fetch_data.connect(show_data.connect)
 
 In this example, we have several nodes: the slider, the checkbox, and also the two functions that we defined; they are made a node (i.e. 'lifted') by decorating them. These functions do not accept any arguments, because their inputs are simply defined by using signals directly. The return value of these functions signifies their signal (`show_data` is an end-node).
 
-Note that in e.g. reactive.jl the function arguments *do* match with incoming signals. In that case it would be more like ``@react(fetch_data, checkBox)\ndef show_data(data, checked): ...``.
+Note that in e.g. reactive.jl the function arguments *do* match with incoming signals. In that case it would be more like:
+
+    @react(fetch_data, checkBox)
+        def show_data(data, checked):
+            ...
 
 If the checkbox changes: `show_data()` is called, which fetches the signal of `fetch_data`, which would return the cached value, or retrieve a new value if the slider was changed. 
 
