@@ -20,11 +20,11 @@ The idea of FRP is around for decades. If it's so great, why is not used everywh
 ### Implementations of FRP
 
 * [Escher (a Julia lib) uses it too](https://shashi.github.io/Escher.jl/reactive.html), through [reactive.jl](http://julialang.org/Reactive.jl/).
-* Shiny is reactive. The have a [lesson on how to use reactivity](http://shiny.rstudio.com/tutorial/lesson6/), with code, and there is an [overview](http://shiny.rstudio.com/articles/reactivity-overview.html).
-* pandas3d, a OSS 3D game engine supports FRP. See e.g. http://wiki.science.ru.nl/tfpie/images/0/0c/TFPIE2013_Functional_Reactive_Programming.pdf or http://www.cs.jhu.edu/~roe/padl2014.pdf
-* The [Facets](https://github.com/davidmorrill/facets) package claims to be reactive, although it does not adhere to common reactive principles.
+* Shiny has a [lesson on how to use reactivity](http://shiny.rstudio.com/tutorial/lesson6/), with code, and there is an [overview](http://shiny.rstudio.com/articles/reactivity-overview.html).
+* pandas3d, a OSS 3D game engine supports FRP. See e.g. [this](http://wiki.science.ru.nl/tfpie/images/0/0c/TFPIE2013_Functional_Reactive_Programming.pdf) or [this](http://www.cs.jhu.edu/~roe/padl2014.pdf).
+* The [Facets](https://github.com/davidmorrill/facets) package claims to be reactive, although it does not provide the features common in RP.
 * [Trellis](https://pypi.python.org/pypi/Trellis) is a dead project that supports FRP in Python. Builds atop Peak and STM.
-* The [Lusmu](https://github.com/akaihola/lusmu) project claims to be reactive, but I think its more dataflow-programming and lazy evaluation (rather than the observer pattern).
+* The [Lusmu](https://github.com/akaihola/lusmu) project claims to be reactive, but I think its more dataflow-programming and lazy evaluation (rather than following the observer pattern).
 
 
 ## What is it?
