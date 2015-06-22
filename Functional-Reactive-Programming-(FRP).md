@@ -1,4 +1,6 @@
-# (Functional) Reactive Programming - what is it, and is it a good idea to drive Python GUI's?
+# (Functional) Reactive Programming 
+
+### *what is it, and is it a good idea to drive Python GUI's?*
 
 ## Introduction
 
@@ -17,7 +19,6 @@ Reactive programming (and Functional Reactive Programming in particular) are "a 
 * [Escher (a Julia lib) uses it too](https://shashi.github.io/Escher.jl/reactive.html)
 * Shiny is reactive. The have a [lesson on how to use reactivity](http://shiny.rstudio.com/tutorial/lesson6/), with code, and there is an [overview](http://shiny.rstudio.com/articles/reactivity-overview.html).
 * pandas3d, a OSS 3D game engine supports FRP. See e.g. http://wiki.science.ru.nl/tfpie/images/0/0c/TFPIE2013_Functional_Reactive_Programming.pdf or http://www.cs.jhu.edu/~roe/padl2014.pdf
-* A [presentation](http://www.cs.ox.ac.uk/ralf.hinze/WG2.8/25/slides/john.pdf) also about pandas3d, mentions why FRP is not well know, even though the idea exists for a long time: poor implementations, not integrated in useful domains, lingering implementation issues, swallows applications (all or nothing proposition), does not always simplify things.
 * The [Facets](https://github.com/davidmorrill/facets) package claims to be reactive, although it does not adhere to common reactive principles.
 * [Trellis](https://pypi.python.org/pypi/Trellis) is a dead project that supports FRP in Python. Builds atop Peak and STM.
 * The [Lusmu](https://github.com/akaihola/lusmu) project claims to be reactive, but I think its more dataflow-programming and lazy evaluation (rather than the observer pattern).
@@ -25,7 +26,11 @@ Reactive programming (and Functional Reactive Programming in particular) are "a 
 
 ## What is it?
 
-Some quotes:
+### Why have we not seen it more
+
+The idea of FRP is around for decades. A [presentation](http://www.cs.ox.ac.uk/ralf.hinze/WG2.8/25/slides/john.pdf) (about pandas3d), explains: poor implementations, not integrated in useful domains, lingering implementation issues, swallows applications (all or nothing proposition), does not always simplify things.
+
+### Some quotes
 
 * "Reactive programming is programming with asynchronous data streams"
 * Escher: "Reactive programming is a style of talking about event-driven programs in terms of streams of data."
