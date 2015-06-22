@@ -71,13 +71,61 @@ Some implementations also allow automatic binding. You just write a function in 
 
 ## What does it look like?
 
-Shiny, Haskell, and 
+There are several resources (see above) that show what FRP can look like. Here is a sort of summary in Python pseudo-code. The exact API can be different, of course, it's about the general ideas.
 
-Shiny shows us what it looks like in code (with R). It seems to be showing that the main difference from classic event driven approaches is that the binding of callbacks is done implicitly/automatically. So instead of:
+### Event driven
 
-    def my_callback(event):
-        widget1.label.setText('slider value is %1.1f' % widget2.slider.value())
-    widget2.slider.change.connect(callback)
+Consider an app that fetches data from the web, does a correction on the data, and then displays it. Let's write this out in an event-driven situation (i.e. not RP):
+
+```python
+def fetch_data(self, event):  # takes a while
+    self._data = query_data_from_the_web(sliderWidget.value())
+    show_data(None)  # manually "propagate" the "signal"
+
+def show_data(self, event):
+    data = self._data
+    if checkBox.value():
+        data = apply_correction(data)
+    plotWidget.plot(data)
+
+checkBox.connect(show_data)
+sliderWidget.connect(fetch_data)
+```
+
+### In RP
+
+```python
+@react
+def fetch_data():  # takes a while
+    return query_data_from_the_web(sliderWidget.signal)
+
+@react
+def show_data():
+    data = fetch_data()  # fetch_data() is a node with signal
+    if checkBox.signal:
+        data = apply_correction(data)
+    plotWidget.plot(data)
+
+checkBox.connect(show_data)
+sliderWidget.connect(fetch_data)
+fetch_data.connect(show_data.connect)
+```
+
+In this example, we have several nodes: the slider, the checkbox, and also the two functions that we defined; they are made a signal by decorating them. These functions do not accept any arguments, because their inputs are simply defined by using signals directly. The return value of these functions signifies their signal (`show_data` is an end-node).
+
+If the checkbox changes: `show_data()` is called, which fetches the signal of `fetch_data`, with would return the cached value, or retrieve a new value if the slider was changed. 
+
+If the slider changes: the `fetch_data` node will notify its downstream nodes (i.e. `show_data`), which will rerun the function, and update the plot.
+
+Note that we manually set-up the connections between all nodes. This can also be done automatically (as in Shiny). 
+
+
+
+   
+    
+
+widget2.slider.change.connect(callback)
+```
 
 You can write (API is purely hypothetical):
 
@@ -99,22 +147,13 @@ Where the `input` thing is where the magic happens. The function that we wrote h
         x += widget.get_input('correction')
         widget.show(x)
 
-In this example, if the correction signal changes, `show_data` is called, which then calls `get_value_takes_long`, but this function will return the cached value immediately unless the 'slider' signal (on which it depends) was also changed.
 
-The Escher project uses a central notion of signals, but they have to bind explicitly bind (via `subscribe()` and `consume()`); there is no implicit binding as in shiny. This would fix some of the problems that implicit binding can have in dynamic systems. The code would then be more like:
+## Conclusions (so far)
 
-     @bind((widget, 'slider'))
-     def get_value_takes_long():
-        return query_value_on_the_web(widget.get_input('slider'))
-    
-     @bind((widget, 'correction', get_value_takes_long)   # note that get_value_takes_long is now an Input
-     def show_data():
-        x =  get_value_takes_long():
-        x += widget.get_input('correction')
-        widget.show(x)
+A good reactive system has at least these features:
 
-
-### What we need to be reactive (IMO)
+* Signals must retain their last value to avoid recalculation.
+* A signal changing value should automatically propagate the change down the chain. This avoids having to setup a spaghetti of callbacks.
 
 What we need for binding (any of these):
 
@@ -123,11 +162,10 @@ What we need for binding (any of these):
 * Explicit binding of a callback/signal to multiple signals at the same time. (e.g. Facets allows this too)
 * Hybrid: allow auto-binding, but also unbinding and manual rebinding.
 
-What we need:
+More ideas:
 
-* Signals must retain their last value.
-* Marking a signal as dirty, should invoke any dependent signals. This allows chaining signals without having to setup a spaghetti of callbacks.
 * Signal input type checking like traits/props. Not a FRP thing, but seems to make sense.
+
 
 ### Issues and questions
 
