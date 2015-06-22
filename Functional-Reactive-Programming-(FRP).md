@@ -2,6 +2,8 @@
 
 ### *what is it, and is it a good idea to drive Python GUI's?*
 
+TL;DR; In Reactive Programming (RP) data flows through your app as asynchronous signals. There are nodes that transform and/or combine these signals and optionally produce a new signal. The output signal of a node is cached to avoid unnecessary recalculation. Changes in signals automatically propagate downstream. This makes a dev's live easier by avoiding callback spaghetti. Jump to the [pseudo code](#what-does-it-look-like).
+
 ## Introduction
 
 Reactive programming (and Functional Reactive Programming in particular) are "a thing" right now. Lots of fuzz, but its rather unclear what it is. There are several implementations, but many follow different principles, or different aspects of FRP. On this page I try to write up a sort of summary of FRP in general, how it could look in Python, and how it can be useful.
