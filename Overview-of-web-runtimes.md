@@ -18,6 +18,10 @@ Could be nice, since it is available on almost any Windows machine. What's the s
 
 Chrome, and the open source variant Chromium can run in "app mode". Not sure how native this can be made to look. The Chrome engine is one of the best, but rather memory hungry: It takes 4 processes plus 3 per app, consuming 100 MB + 74 MB per app.
 
+### Electron (by github)
+
+A spin-off from the Atom editor, Electron is a framework that lets you write cross-platform desktop applications using JavaScript, HTML and CSS. It is based on io.js and Chromium.
+
 ### nw.js (node-webkit)
 
 Based on Chromium, so having the same benefits and downsides as Chrome. Further it runs on node.js. People might like that. We could see if we can hook into node from our UI.
