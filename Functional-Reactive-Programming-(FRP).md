@@ -52,6 +52,8 @@ Thinking of messages are signals, quickly leads to having some sort of *nodes* t
            /
     B-->--C
 
+In the graph above, the signals/streams are the lines between the nodes. The nodes are "operators" on the signals, usually in the form of a function (either predefined or custom). These nodes are also called "conductors" (shiny), or ...
+
 ### The *Functional* in FRP
 
 The "Functional" in the term FRP refers to applying functional programming concepts to these signals: e.g. map, reduce, accumulate, filter, etc.
@@ -74,7 +76,8 @@ In Shiny signals seem to be addressed by name. Not sure how this works if apps b
 
 ### Lifting
 
-Lifting means to r
+Lifting means to turn a common function or expression into a node that can operate on signals (to produce a new signal).
+
 
 ## What does it look like?
 
@@ -118,42 +121,13 @@ sliderWidget.connect(fetch_data)
 fetch_data.connect(show_data.connect)
 ```
 
-In this example, we have several nodes: the slider, the checkbox, and also the two functions that we defined; they are made a signal by decorating them. These functions do not accept any arguments, because their inputs are simply defined by using signals directly. The return value of these functions signifies their signal (`show_data` is an end-node).
+In this example, we have several nodes: the slider, the checkbox, and also the two functions that we defined; they are made a node (i.e. 'lifted') by decorating them. These functions do not accept any arguments, because their inputs are simply defined by using signals directly. The return value of these functions signifies their signal (`show_data` is an end-node).
 
 If the checkbox changes: `show_data()` is called, which fetches the signal of `fetch_data`, with would return the cached value, or retrieve a new value if the slider was changed. 
 
 If the slider changes: the `fetch_data` node will notify its downstream nodes (i.e. `show_data`), which will rerun the function, and update the plot.
 
 Note that we manually set-up the connections between all nodes. This can also be done automatically (as in Shiny). 
-
-
-
-   
-    
-
-widget2.slider.change.connect(callback)
-```
-
-You can write (API is purely hypothetical):
-
-    @react
-    def _label_text():
-         widget1.label.setText('slider value is %1.1f' % widget2.input.slider)
-         # or?
-         widget1.label.setText('slider value is %1.1f' % widget2.get_input('slider'))
-
-Where the `input` thing is where the magic happens. The function that we wrote here will automatically be called when any of the input that it uses is changed. No more manual binding! This does not seem like a big advantage in this trivial example, but for situations with multiple signals are involved, it can make things much easier to manage. Also, signals can be cascaded, so that things stay responsive even if some parts take a long time:
-
-    @react
-     def get_value_takes_long():
-        return query_value_on_the_web(widget.get_input('slider'))
-    
-    @react
-     def show_data():
-        x =  get_value_takes_long():
-        x += widget.get_input('correction')
-        widget.show(x)
-
 
 ## Conclusions (so far)
 
