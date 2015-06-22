@@ -72,7 +72,11 @@ In some implementations, when signal A changes, it will automatically update D, 
 
 ### Automatic binding
 
-Some implementations also allow automatic binding. You just write a function in which you use certain signals, and whenever one of these signals changes, the function is rerun. Shiny is a good example. Escher does not support this. I think this can be a powerful feature, though it might feel a bit too magical. It might also reduce flexibility if there is no manual way to connect nodes (or maybe not, need to look into it more). It saves a developer from specifying callbacks, but I think automatic downstream notification would already help a lot.
+In event-driven language, connecting functions to an event is usually called "binding/connecting callbacks". In RP it's really about connecting *nodes*.
+
+Some implementations also allow automatic binding. You just write a function in which you use certain signals, and whenever one of these signals changes, the function is rerun. Shiny is a good example. Escher does not support this. 
+
+I think this can be a powerful feature, though it might feel a bit too magical. It might also reduce flexibility if there is no manual way to connect nodes (or maybe not, need to look into it more). It saves a developer from specifying callbacks, but I think automatic downstream notification would already help a lot.
 
 ### Addressing signals
 
@@ -87,7 +91,7 @@ Lifting means to turn a common function or expression into a node that can opera
 
 There are several resources (see above) that show what FRP can look like. Here is a sort of summary in Python pseudo-code. The exact API can be different, of course, it's about the general ideas.
 
-### Event driven
+### In event driven
 
 Consider an app that fetches data from the web, does a correction on the data, and then displays it. Let's write this out in an event-driven situation (i.e. not RP):
 
@@ -131,29 +135,40 @@ If the checkbox changes: `show_data()` is called, which fetches the signal of `f
 
 If the slider changes: the `fetch_data` node will notify its downstream nodes (i.e. `show_data`), which will rerun the function, and update the plot.
 
-Note that we manually set-up the connections between all nodes. This can also be done automatically (as in Shiny). 
+### In RP, easier connecting
+
+In the above example we manually set-up the connections between all nodes. This can also be done automatically (as in Shiny). Alternatively, specifying connections can be made *easier*:
+
+```python
+
+@react(sliderWidget)
+def fetch_data():  # takes a while
+    return query_data_from_the_web(sliderWidget.signal)
+
+@react(fetch_data, checkBox)
+def show_data():
+    data = fetch_data()  # fetch_data() is a node with signal
+    if checkBox.signal:
+        data = apply_correction(data)
+    plotWidget.plot(data)
+```
+
 
 ## Conclusions (so far)
 
 A good reactive system has at least these features:
 
+* Data flows through an application as signals/streams, and is processed/modified in "nodes".
 * Signals must retain their last value to avoid recalculation.
 * A signal changing value should automatically propagate the change down the chain. This avoids having to setup a spaghetti of callbacks.
 
 What we need for binding (any of these):
 
-* Binding means "call me when the signal that I bind to changes".
-* Implicit binding (optional). Very convenient, though a bit magical and maybe less flexible.
-* Explicit binding of a callback/signal to multiple signals at the same time. (e.g. Facets allows this too)
+* Implicit binding: Very convenient, though a bit magical and maybe less flexible.
+* Explicit binding, with support to connect to multiple signals at the same time. (e.g. Facets allows this too)
 * Hybrid: allow auto-binding, but also unbinding and manual rebinding.
 
 More ideas:
 
-* Signal input type checking like traits/props. Not a FRP thing, but seems to make sense.
-
-
-### Issues and questions
-
-* How does this work in more dynamic systems? E.g. a GUI application where the hierarchy of widgets may change, how would something like `x = widget.parent.get_signal('foo')` be handled? If the parent changes, you want the reactive function to be unregistered automatically. Can this even be done? Maybe this is what the manifesto means with that message driven focusses on  producers delivering events to consumers: a child should not listen to its parent, a parent should push to its child.
-* In Shiny signals are identified by a name. How are name clashes avoided in larger apps? Is there some sort of context or namespace?
-
+* Adding support for *functional* programming concepts can make a system even more useful.
+* Signal input type checking like traits/props. Not a FRP thing, but maybe it makese sense to combine the ideas into one unified system.
