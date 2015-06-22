@@ -48,7 +48,7 @@ Thinking about these things as signals/streams is a bit of a paradigm shift; it 
 
 ### Operations on signals
 
-Thinking of messages are signals, quickly leads to having some sort of *nodes* that operate on the signal, and produce a new signal. Or a node that listens to multiple incoming signals and combines this into a new signal:
+Thinking of messages as signals quickly leads to having some sort of *nodes* that operate on the signal, and produce a new signal. Or a node that listens to multiple incoming signals and combines this into a new signal:
 
     A--->-- D--->--E
            /
