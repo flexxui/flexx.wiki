@@ -1,0 +1,131 @@
+# (Functional) Reactive Programming - what is it, and is it a good idea to drive Python GUI's?
+
+## Introduction
+
+Reactive programming (and Functional Reactive Programming in particular) are "a thing" right now. Lots of fuzz, but its rather unclear what it is. There are several implementations, but many follow different principles, or different aspects of FRP. In this post I try to write up a sort of summary of FRP in general, in specific how it could look in Python, and how it can be useful.
+
+## Resources
+
+### General resources
+
+* http://www.reactivemanifesto.org/ - is a call to make apps "reactive": responsive, resilient, elastic, message driven, asynchronous. The aim is to make apps scale better and have a pleasant user experience even if a system is under stress. No details on what it looks like though. Also the [part on message driven vs message driven](http://www.reactivemanifesto.org/glossary#Message-Driven) is rather vague.
+* FRP is rather a buzz word, and [some people say](http://www.dbj.org/2011/01/28/reactive-programming-in-javascript/) it's nothing new.
+* 
+
+### Implementations of FRP
+
+* [Escher (a Julia lib) uses it too](https://shashi.github.io/Escher.jl/reactive.html)
+* Shiny is reactive. The have a [lesson on how to use reactivity](http://shiny.rstudio.com/tutorial/lesson6/), with code, and there is an [overview](http://shiny.rstudio.com/articles/reactivity-overview.html).
+* pandas3d, a OSS 3D game engine supports FRP. See e.g. http://wiki.science.ru.nl/tfpie/images/0/0c/TFPIE2013_Functional_Reactive_Programming.pdf or http://www.cs.jhu.edu/~roe/padl2014.pdf
+* A [presentation](http://www.cs.ox.ac.uk/ralf.hinze/WG2.8/25/slides/john.pdf) also about pandas3d, mentions why FRP is not well know, even though the idea exists for a long time: poor implementations, not integrated in useful domains, lingering implementation issues, swallows applications (all or nothing proposition), does not always simplify things.
+* The [Facets](https://github.com/davidmorrill/facets) package claims to be reactive, although it does not adhere to common reactive principles.
+* [Trellis](https://pypi.python.org/pypi/Trellis) is a dead project that supports FRP in Python. Builds atop Peak and STM.
+* The [Lusmu](https://github.com/akaihola/lusmu) project claims to be reactive, but I think its more dataflow-programming and lazy evaluation (rather than the observer pattern).
+
+
+## What is it?
+
+Some quotes:
+
+* "Reactive programming is programming with asynchronous data streams"
+* Escher: "Reactive programming is a style of talking about event-driven programs in terms of streams of data."
+
+### Signals and streams
+
+A central principle of RP seems to be that different components in an application (which are possibly distributed on different processes or even machines) communicate with asynchronous messages, and these messages represent streams of data. They are usually referred to as *signals*, which have a value that changes over time. An example can be the mouse position, but also the key being pressed, some widget state, or the size of a widged; it can be anything.
+
+Thinking about these things as signals/streams is a bit of a paradigm shift; it does bear similarities with  event-driven principles, but there are some profound differences:
+
+* An event object usually carries several pieces of information. A signal represents one "value" (though this can be a tuple or some sort of structure).
+* Events not handled by a component, are usually *propagated* to the parent component. This is usually not the case in RP.
+
+### Operations on signals
+
+Thinking of messages are signals, quickly leads to having some sort of *nodes* that operate on the signal, and produce a new signal. Or a node that listens to multiple incoming signals and combines this into a new signal:
+
+    A--->-- D--->--E
+           /
+    B-->--C
+
+### The *Functional* in FRP
+
+The "Functional" in the term FRP refers to applying functional programming concepts to these signals: e.g. map, reduce, etc.
+
+### Caching
+
+In most implementations, nodes cache their value, so that they are not unnecessarily recalculated. Shiny has a great [example](http://shiny.rstudio.com/tutorial/lesson6/) of that. I think this is an important feature, as it easily leads to better performance.
+
+### Automatic downstream notification
+
+In some implementations, when signal A changes, it will automatically update D, and then E. This is also an important feature IMO, because it means a developer does not have to think about all the things that can happen that will require an update to E. It saves callback-spaghetti.
+
+### Automatic binding
+
+Some implementations also allow automatic binding. You just write a function in which you use certain signals, and whenever one of these signals changes, the function is rerun. Shiny is a good example. Escher does not support this. I think this can be a powerful feature, though it might feel a bit too magical. It might also reduce flexibility if there is no manual way to connect nodes (or maybe not, need to look into it more). It saves a developer from specifying callbacks, but I think automatic downstream notification would already help a lot.
+
+
+## What does it look like?
+
+Shiny, Haskell, and 
+
+Shiny shows us what it looks like in code (with R). It seems to be showing that the main difference from classic event driven approaches is that the binding of callbacks is done implicitly/automatically. So instead of:
+
+    def my_callback(event):
+        widget1.label.setText('slider value is %1.1f' % widget2.slider.value())
+    widget2.slider.change.connect(callback)
+
+You can write (API is purely hypothetical):
+
+    @react
+    def _label_text():
+         widget1.label.setText('slider value is %1.1f' % widget2.input.slider)
+         # or?
+         widget1.label.setText('slider value is %1.1f' % widget2.get_input('slider'))
+
+Where the `input` thing is where the magic happens. The function that we wrote here will automatically be called when any of the input that it uses is changed. No more manual binding! This does not seem like a big advantage in this trivial example, but for situations with multiple signals are involved, it can make things much easier to manage. Also, signals can be cascaded, so that things stay responsive even if some parts take a long time:
+
+    @react
+     def get_value_takes_long():
+        return query_value_on_the_web(widget.get_input('slider'))
+    
+    @react
+     def show_data():
+        x =  get_value_takes_long():
+        x += widget.get_input('correction')
+        widget.show(x)
+
+In this example, if the correction signal changes, `show_data` is called, which then calls `get_value_takes_long`, but this function will return the cached value immediately unless the 'slider' signal (on which it depends) was also changed.
+
+The Escher project uses a central notion of signals, but they have to bind explicitly bind (via `subscribe()` and `consume()`); there is no implicit binding as in shiny. This would fix some of the problems that implicit binding can have in dynamic systems. The code would then be more like:
+
+     @bind((widget, 'slider'))
+     def get_value_takes_long():
+        return query_value_on_the_web(widget.get_input('slider'))
+    
+     @bind((widget, 'correction', get_value_takes_long)   # note that get_value_takes_long is now an Input
+     def show_data():
+        x =  get_value_takes_long():
+        x += widget.get_input('correction')
+        widget.show(x)
+
+
+### What we need to be reactive (IMO)
+
+What we need for binding (any of these):
+
+* Binding means "call me when the signal that I bind to changes".
+* Implicit binding (optional). Very convenient, though a bit magical and maybe less flexible.
+* Explicit binding of a callback/signal to multiple signals at the same time. (e.g. Facets allows this too)
+* Hybrid: allow auto-binding, but also unbinding and manual rebinding.
+
+What we need:
+
+* Signals must retain their last value.
+* Marking a signal as dirty, should invoke any dependent signals. This allows chaining signals without having to setup a spaghetti of callbacks.
+* Signal input type checking like traits/props. Not a FRP thing, but seems to make sense.
+
+### Issues and questions
+
+* How does this work in more dynamic systems? E.g. a GUI application where the hierarchy of widgets may change, how would something like `x = widget.parent.get_signal('foo')` be handled? If the parent changes, you want the reactive function to be unregistered automatically. Can this even be done? Maybe this is what the manifesto means with that message driven focusses on  producers delivering events to consumers: a child should not listen to its parent, a parent should push to its child.
+* In Shiny signals are identified by a name. How are name clashes avoided in larger apps? Is there some sort of context or namespace?
+
