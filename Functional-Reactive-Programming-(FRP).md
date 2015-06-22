@@ -4,7 +4,10 @@
 
 ## Introduction
 
-Reactive programming (and Functional Reactive Programming in particular) are "a thing" right now. Lots of fuzz, but its rather unclear what it is. There are several implementations, but many follow different principles, or different aspects of FRP. In this post I try to write up a sort of summary of FRP in general, in specific how it could look in Python, and how it can be useful.
+Reactive programming (and Functional Reactive Programming in particular) are "a thing" right now. Lots of fuzz, but its rather unclear what it is. There are several implementations, but many follow different principles, or different aspects of FRP. In this post I try to write up a sort of summary of FRP in general, how it could look in Python, and how it can be useful.
+
+The idea of FRP is around for decades. If it's so great, why is not used everywhere? A [presentation](http://www.cs.ox.ac.uk/ralf.hinze/WG2.8/25/slides/john.pdf) (about pandas3d), explains: poor implementations, not integrated in useful domains, lingering implementation issues, swallows applications (all or nothing proposition), does not always simplify things.
+
 
 ## Resources
 
@@ -12,7 +15,7 @@ Reactive programming (and Functional Reactive Programming in particular) are "a 
 
 * http://www.reactivemanifesto.org/ - is a call to make apps "reactive": responsive, resilient, elastic, message driven, asynchronous. The aim is to make apps scale better and have a pleasant user experience even if a system is under stress. No details on what it looks like though. Also the [part on message driven vs message driven](http://www.reactivemanifesto.org/glossary#Message-Driven) is rather vague.
 * FRP is rather a buzz word, and [some people say](http://www.dbj.org/2011/01/28/reactive-programming-in-javascript/) it's nothing new.
-* 
+* [This](https://gist.github.com/staltz/868e7e9bc2a7b8c1f754) provides a useful overview.
 
 ### Implementations of FRP
 
@@ -26,23 +29,20 @@ Reactive programming (and Functional Reactive Programming in particular) are "a 
 
 ## What is it?
 
-### Why have we not seen it more
-
-The idea of FRP is around for decades. A [presentation](http://www.cs.ox.ac.uk/ralf.hinze/WG2.8/25/slides/john.pdf) (about pandas3d), explains: poor implementations, not integrated in useful domains, lingering implementation issues, swallows applications (all or nothing proposition), does not always simplify things.
-
-### Some quotes
+Some quotes:
 
 * "Reactive programming is programming with asynchronous data streams"
 * Escher: "Reactive programming is a style of talking about event-driven programs in terms of streams of data."
 
 ### Signals and streams
 
-A central principle of RP seems to be that different components in an application (which are possibly distributed on different processes or even machines) communicate with asynchronous messages, and these messages represent streams of data. They are usually referred to as *signals*, which have a value that changes over time. An example can be the mouse position, but also the key being pressed, some widget state, or the size of a widged; it can be anything.
+A central principle of RP seems to be that different components in an application (which are possibly distributed on different processes or even machines) communicate with asynchronous messages, and these messages represent streams of data. They are also referred to as *signals*, which have a value that changes over time. An example can be the mouse position, but also the key being pressed, some widget state, or the size of a widged; it can be anything.
 
 Thinking about these things as signals/streams is a bit of a paradigm shift; it does bear similarities with  event-driven principles, but there are some profound differences:
 
 * An event object usually carries several pieces of information. A signal represents one "value" (though this can be a tuple or some sort of structure).
 * Events not handled by a component, are usually *propagated* to the parent component. This is usually not the case in RP.
+* In RP, signals can be chained and combined easily. Doing so in event-driven needs significant boilerplate code.
 
 ### Operations on signals
 
@@ -54,7 +54,7 @@ Thinking of messages are signals, quickly leads to having some sort of *nodes* t
 
 ### The *Functional* in FRP
 
-The "Functional" in the term FRP refers to applying functional programming concepts to these signals: e.g. map, reduce, etc.
+The "Functional" in the term FRP refers to applying functional programming concepts to these signals: e.g. map, reduce, accumulate, filter, etc.
 
 ### Caching
 
@@ -68,6 +68,13 @@ In some implementations, when signal A changes, it will automatically update D, 
 
 Some implementations also allow automatic binding. You just write a function in which you use certain signals, and whenever one of these signals changes, the function is rerun. Shiny is a good example. Escher does not support this. I think this can be a powerful feature, though it might feel a bit too magical. It might also reduce flexibility if there is no manual way to connect nodes (or maybe not, need to look into it more). It saves a developer from specifying callbacks, but I think automatic downstream notification would already help a lot.
 
+### Addressing signals
+
+In Shiny signals seem to be addressed by name. Not sure how this works if apps become big. I see no reason why you cannot address by "signal objects".
+
+### Lifting
+
+Lifting means to r
 
 ## What does it look like?
 
