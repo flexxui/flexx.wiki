@@ -91,9 +91,11 @@ Lifting means to turn a common function or expression into a node that can opera
 
 There are several resources (see above) that show what FRP can look like. Here is a sort of summary in Python pseudo-code. The exact API can be different, of course, it's about the general ideas.
 
-### In event driven
+Imagine an app that fetches data from the web, depending on the value of a slider. If a certain checkBox is checked, a correction is applied on the data. Finally the data is displayed. 
 
-Consider an app that fetches data from the web, does a correction on the data, and then displays it. Let's write this out in an event-driven situation (i.e. not RP):
+### In event driven (not RP)
+
+Let's write the hypothetical app for an event-driven system:
 
 ```python
 def fetch_data(self, event):  # takes a while
@@ -110,7 +112,9 @@ checkBox.connect(show_data)
 sliderWidget.connect(fetch_data)
 ```
 
-### In RP
+### In Reactive Programming
+
+Now we use signals. The checkBox and Slider are nodes that produce a signal, and the two functions are nodes that *consume* a signal, one function also produces a new signal:
 
 ```python
 @react
