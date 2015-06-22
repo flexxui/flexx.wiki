@@ -135,9 +135,9 @@ fetch_data.connect(show_data.connect)
 
 In this example, we have several nodes: the slider, the checkbox, and also the two functions that we defined; they are made a node (i.e. 'lifted') by decorating them. These functions do not accept any arguments, because their inputs are simply defined by using signals directly. The return value of these functions signifies their signal (`show_data` is an end-node).
 
-If the checkbox changes: `show_data()` is called, which fetches the signal of `fetch_data`, with would return the cached value, or retrieve a new value if the slider was changed. 
+If the checkbox changes: `show_data()` is called, which fetches the signal of `fetch_data`, which would return the cached value, or retrieve a new value if the slider was changed. 
 
-If the slider changes: the `fetch_data` node will notify its downstream nodes (i.e. `show_data`), which will rerun the function, and update the plot.
+If the slider changes: the `fetch_data` node will notify its downstream nodes (i.e. `show_data`), which will call the function, and update the plot.
 
 ### In RP, easier connecting
 
