@@ -11,13 +11,13 @@ The idea of FRP is around for decades. If it's so great, why is not used everywh
 
 ## Resources
 
-### General resources
+General resources:
 
 * http://www.reactivemanifesto.org/ - is a call to make apps "reactive".
 * Some people [say it's overrated](http://www.dbj.org/2011/01/28/reactive-programming-in-javascript/).
 * [This](https://gist.github.com/staltz/868e7e9bc2a7b8c1f754) provides a useful overview.
 
-### Implementations of FRP
+Implementations of FRP:
 
 * [Escher (a Julia lib) uses it too](https://shashi.github.io/Escher.jl/reactive.html), through [reactive.jl](http://julialang.org/Reactive.jl/).
 * Shiny has a [lesson on how to use reactivity](http://shiny.rstudio.com/tutorial/lesson6/), with code, and there is an [overview](http://shiny.rstudio.com/articles/reactivity-overview.html).
