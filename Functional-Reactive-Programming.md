@@ -92,6 +92,7 @@ Lifting means to turn a common function or expression into a node that can opera
 ### History
 
 Some implementations deliberately allow peaking at the history of a signal. In other implementations this is deliberately *not* supported. Seems like it can be useful to at least know the previous value...
+If the implementation supports functions, you can always make a `previous` signal.
 
 ### Dynamism
 
