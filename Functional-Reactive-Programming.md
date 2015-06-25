@@ -96,7 +96,7 @@ If the implementation supports functions, you can always make a `previous` signa
 
 ### Dynamism
 
-Dynamic dependency graphs. In other words, signal X yields a value that is a signal, and you subscribe to *that*. X is then a selector of what signal you listen too. Can be powerful. Gui example: subscribe to `self.parent.size`, and don't worry about the parent changing.
+Dynamic dependency graphs. In other words, signal X yields a value that is a signal, and you subscribe to *that*. X is then a selector of what signal you listen too. Can be powerful. Gui example: subscribe to `self.parent.size`, and don't worry about the parent changing. Can be done with the `join` operator? Or simply by smart signal addressing.
 
 ## What does it look like?
 
