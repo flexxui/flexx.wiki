@@ -18,6 +18,7 @@ General resources:
 * http://www.reactivemanifesto.org/ - is a call to make apps "reactive".
 * Some people [say it's overrated](http://www.dbj.org/2011/01/28/reactive-programming-in-javascript/).
 * [This](https://gist.github.com/staltz/868e7e9bc2a7b8c1f754) provides a useful overview.
+* Good [read](https://blogs.janestreet.com/breaking-down-frp/)
 
 Implementations of FRP:
 
@@ -88,6 +89,13 @@ In Shiny signals seem to be addressed by name. Not sure how this works if apps b
 
 Lifting means to turn a common function or expression into a node that can operate on signals (to produce a new signal).
 
+### History
+
+Some implementations deliberately allow peaking at the history of a signal. In other implementations this is deliberately *not* supported. Seems like it can be useful to at least know the previous value...
+
+### Dynamism
+
+Dynamic dependency graphs. In other words, signal X yields a value that is a signal, and you subscribe to *that*. X is then a selector of what signal you listen too. Can be powerful. Gui example: subscribe to `self.parent.size`, and don't worry about the parent changing.
 
 ## What does it look like?
 
