@@ -146,27 +146,7 @@ sliderWidget.connect(fetch_data)
 fetch_data.connect(show_data.connect)
 ```
 
-In this example, we have several nodes: the slider, the checkbox, and also the two functions that we defined; they are made a node (i.e. 'lifted') by decorating them. These functions do not accept any arguments, because their inputs are simply defined by using signals directly. The return value of these functions signifies their signal (`show_data` is an end-node).
-
-An alternative is to have the function arguments match with incoming signals (as in reactive.jl). This is a prerequisite to have functional RP, otherwise you cannot generally apply pre-defined functions. In other words, having function inputs match the incoming signals helps code re-use:
-
-    @react(fetch_data, checkBox)
-    def show_data(data, checked):
-        ...
-
-   # We can do
-   @react(checkBox)
-   not_checkbox = reactions.not(checkbox)
-   
-   # And ...
-   @react(fetch_data, reactions.not(checkBox))
-    def show_data(data, checked):
-        ...
-
-
-If the checkbox changes: `show_data()` is called, which fetches the signal of `fetch_data`, which would return the cached value, or retrieve a new value if the slider was changed. 
-
-If the slider changes: the `fetch_data` node will notify its downstream nodes (i.e. `show_data`), which will call the function, and update the plot.
+In this example, we have several nodes: the slider, the checkbox, and also the two functions that we defined; they are made a node (i.e. 'lifted') by decorating them. 
 
 ### In RP, easier connecting
 
@@ -185,6 +165,28 @@ def show_data():
         data = apply_correction(data)
     plotWidget.plot(data)
 ```
+
+The functions do not accept any arguments, because their inputs are simply defined by using signals directly. The return value of these functions signifies their signal (`show_data` is an end-node).
+
+An alternative is to have the function arguments match with incoming signals (as in reactive.jl). This is a prerequisite to have functional RP, otherwise you cannot generally apply pre-defined functions. In other words, having function inputs match the incoming signals helps code re-use:
+
+    @react(fetch_data, checkBox)
+    def show_data(data, checked):
+        ...
+
+    # We can do
+    @react(checkBox)
+    not_checkbox = reactions.not(checkbox)
+   
+    # And ...
+    @react(fetch_data, reactions.not(checkBox))
+    def show_data(data, checked):
+        ...
+
+
+If the checkbox changes: `show_data()` is called, which fetches the signal of `fetch_data`, which would return the cached value, or retrieve a new value if the slider was changed. 
+
+If the slider changes: the `fetch_data` node will notify its downstream nodes (i.e. `show_data`), which will call the function, and update the plot.
 
 
 ## Conclusions (so far)
