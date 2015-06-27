@@ -57,7 +57,7 @@ Thinking of messages as signals quickly leads to having some sort of *nodes* tha
            /
     B-->--C
 
-In the graph above, the signals/streams are the lines between the nodes. The nodes are "operators" on the signals, usually in the form of a function (either predefined or custom). These nodes are also called "conductors" (shiny), or ...
+In the graph above, the signals/streams are the lines between the nodes. The nodes are "operators" on the signals, usually in the form of a function (either predefined or custom). These nodes are also called "conductors", "reactive expressions" (shiny), or ..., maybe "reactors?
 
 This is also referred to as dataflow programming, although dataflow programming is not necessarily RP.
 
