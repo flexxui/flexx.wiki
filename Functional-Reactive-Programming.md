@@ -174,11 +174,10 @@ An alternative is to have the function arguments match with incoming signals (as
     def show_data(data, checked):
         ...
 
-    # We can do
-    @react(checkBox)
+    # Now we can do:
     not_checkbox = reactions.not(checkbox)
    
-    # And ...
+    # And thus also:
     @react(fetch_data, reactions.not(checkBox))
     def show_data(data, checked):
         ...
