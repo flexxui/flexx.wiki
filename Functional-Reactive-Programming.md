@@ -65,6 +65,10 @@ This is also referred to as dataflow programming, although dataflow programming 
 
 The "Functional" in the term FRP refers to applying functional programming concepts to these signals: e.g. map, reduce, accumulate, filter, etc.
 
+### Lifting
+
+Lifting means to turn a common function or expression into a node that can operate on signals (to produce a new signal).
+
 ### Caching
 
 In most implementations, nodes cache their value, so that they are not unnecessarily recalculated. Shiny has a great [example](http://shiny.rstudio.com/tutorial/lesson6/) of that. I think this is an important feature, as it easily leads to better performance.
@@ -81,13 +85,11 @@ Some implementations also allow automatic binding. You just write a function in 
 
 I think this can be a powerful feature, though it might feel a bit too magical. It might also reduce flexibility if there is no manual way to connect nodes (or maybe not, need to look into it more). It saves a developer from specifying callbacks, but I think automatic downstream notification would already help a lot.
 
+Also: without explicit input signals to a signal-processor-function, we cannot do functional RP.
+
 ### Addressing signals
 
 In Shiny signals seem to be addressed by name. Not sure how this works if apps become big. I see no reason why you cannot address by "signal objects".
-
-### Lifting
-
-Lifting means to turn a common function or expression into a node that can operate on signals (to produce a new signal).
 
 ### History
 
@@ -146,11 +148,21 @@ fetch_data.connect(show_data.connect)
 
 In this example, we have several nodes: the slider, the checkbox, and also the two functions that we defined; they are made a node (i.e. 'lifted') by decorating them. These functions do not accept any arguments, because their inputs are simply defined by using signals directly. The return value of these functions signifies their signal (`show_data` is an end-node).
 
-Note that in e.g. reactive.jl the function arguments *do* match with incoming signals. In that case it would be more like:
+An alternative is to have the function arguments match with incoming signals (as in reactive.jl). This is a prerequisite to have functional RP, otherwise you cannot generally apply pre-defined functions. In other words, having function inputs match the incoming signals helps code re-use:
 
     @react(fetch_data, checkBox)
-        def show_data(data, checked):
-            ...
+    def show_data(data, checked):
+        ...
+
+   # We can do
+   @react(checkBox)
+   not_checkbox = reactions.not(checkbox)
+   
+   # And ...
+   @react(fetch_data, reactions.not(checkBox))
+    def show_data(data, checked):
+        ...
+
 
 If the checkbox changes: `show_data()` is called, which fetches the signal of `fetch_data`, which would return the cached value, or retrieve a new value if the slider was changed. 
 
