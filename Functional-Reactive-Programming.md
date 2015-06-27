@@ -57,7 +57,7 @@ Thinking of messages as signals quickly leads to having some sort of *nodes* tha
            /
     B-->--C
 
-In the graph above, the signals/streams are the lines between the nodes. The nodes are "operators" on the signals, usually in the form of a function (either predefined or custom). These nodes are also called "conductors", "reactive expressions" (Shiny), "rules" (Trellis), or ..., maybe "reactors?
+In the graph above, the signals/streams are the lines between the nodes. The nodes are "operators" on the signals, usually in the form of a function (either predefined or custom). These nodes are also called "conductors", "reactive expressions" (Shiny), "rules" (Trellis), "action", or ..., maybe "reactors"?
 
 This is also referred to as dataflow programming, although dataflow programming is not necessarily RP.
 
@@ -70,10 +70,11 @@ The "Functional" in the term FRP refers to applying functional programming conce
 For the sake of keeping things clear, here's some terminology (note that different sources may use different terms):
 
 * signal: a value that changes over time (an edge in the graph).
-* reactor: an object that subscribes to signals and may produce a new signal (a node in the graph).
+* reactor: an object that subscribes other reactors to receive their signals and may produce a new signal (a node in the graph).
 * reactor function: the function that does the processing of a reactor. Each reactor has exactly one function.
 * input: a reactor that has no signal input but a settable value. The reactor function is in this case used to validate and clean the input value.
 
+*Note: using the name "signal" in an API seems easier / less frightning than "reactor". The object is also used to refer to signals. Though it is not technically correct. Not sure what to do...* 
 
 ### Lifting
 
