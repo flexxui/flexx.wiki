@@ -57,7 +57,7 @@ Thinking of messages as signals quickly leads to having some sort of *nodes* tha
            /
     B-->--C
 
-In the graph above, the signals/streams are the lines between the nodes. The nodes are "operators" on the signals, usually in the form of a function (either predefined or custom). These nodes are also called "conductors", "reactive expressions" (shiny), or ..., maybe "reactors?
+In the graph above, the signals/streams are the lines between the nodes. The nodes are "operators" on the signals, usually in the form of a function (either predefined or custom). These nodes are also called "conductors", "reactive expressions" (Shiny), "rules" (Trellis), or ..., maybe "reactors?
 
 This is also referred to as dataflow programming, although dataflow programming is not necessarily RP.
 
@@ -65,9 +65,19 @@ This is also referred to as dataflow programming, although dataflow programming 
 
 The "Functional" in the term FRP refers to applying functional programming concepts to these signals: e.g. map, reduce, accumulate, filter, etc.
 
+### Terminology
+
+For the sake of keeping things clear, here's some terminology (note that different sources may use different terms):
+
+* signal: a value that changes over time (an edge in the graph).
+* reactor: an object that subscribes to signals and may produce a new signal (a node in the graph).
+* reactor function: the function that does the processing of a reactor. Each reactor has exactly one function.
+* input: a reactor that has no signal input but a settable value. The reactor function is in this case used to validate and clean the input value.
+
+
 ### Lifting
 
-Lifting means to turn a common function or expression into a node that can operate on signals (to produce a new signal).
+Lifting means to turn a common function or expression into a node that can operate on signals (to produce a new signal). i.e. Wrapping a function up in a reactor.
 
 ### Caching
 
