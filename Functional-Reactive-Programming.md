@@ -38,6 +38,7 @@ Some quotes then:
 
 * "Reactive programming is programming with asynchronous data streams"
 * Escher: "Reactive programming is a style of talking about event-driven programs in terms of streams of data."
+* Where event-driven programming is about reacting to things that happen, RP is about staying up to date with changing signals.
 
 ### Signals and streams
 
