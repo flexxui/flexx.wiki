@@ -208,13 +208,12 @@ A good reactive system has at least these features:
 * Signals must retain their last value to avoid recalculation.
 * A signal changing value should automatically propagate the change down the chain. This avoids having to setup a spaghetti of callbacks.
 
-What we need for binding (any of these):
+What we need for binding (either of these):
 
-* Implicit binding: Very convenient, though a bit magical and maybe less flexible.
-* Explicit binding, with support to connect to multiple signals at the same time. (e.g. Facets allows this too)
-* Hybrid: allow auto-binding, but also unbinding and manual rebinding.
+* Implicit binding: Very convenient, though a bit magical and maybe less flexible. Also not *functional* then.
+* Explicit binding, with support to connect to multiple signals at the same time. (e.g. Facets allows this too), e.g. with a decorator.
 
 More ideas:
 
 * Adding support for *functional* programming concepts can make a system even more useful.
-* Signal input type checking like traits/props. Not a FRP thing, but maybe it makese sense to combine the ideas into one unified system.
+* Signal input type checking like traits/props. Not a FRP thing, but maybe it makes sense to combine the ideas into one unified system.
