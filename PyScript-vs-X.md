@@ -1,6 +1,50 @@
+See also http://stromberg.dnsalias.org/~strombrg/pybrowser/python-browser.html
+
 ## PyJS
 
-* PyJS also has a transpiler that is implemented in Python by walking the AST tree
+http://pyjs.org
+* Similar to PyScript, PyJS has a transpiler that is implemented in Python by walking the AST tree.
+* Although PyJS uses its own ast parser (not the one that comes with Python).
+* PyJS tries to be more like real Python, making special classes for everything. A list is *not* an array. This makes interfacing with other JS code harder. PyScript is "lighter" in the sense that its a way to write JS with a Python syntax; lists are arrays, dicts are objects.
+* The JavaScript produced by PyJS is not particularly easy to read.
+* PyJS produces bloated HTML output. Flexx can produce a single file.
+* PyJS does browser detection rather than feature detection.
+
+Flexx vs PyJS:
+
 * PyJS uses ajax to communicate between browser and Python (`flexx.app` uses a websocket).
 * PyJS also has a sort of webruntime thing.
-* PyJS tries to be more like real Python, while PyScript is "lighter" in the sense that its a way to write JS with a Python syntax.
+* PyJS translates a whole script to standalone HTML/JS. Flexx allows one to write a (real) Python script (which runs at the server), and mix in PyScript code that is executed at the client. If written in the right way, the app can be exported to standalone HTML. In other words: Flexx is a Python gui toolkit, PyJS is not.
+
+## Brython
+
+http://www.brython.info/
+
+* Brython is implemented in JavaScript.
+* You cannot do `[].push(x)`, but interaction with real JS objects seems smooth. Not sure if this is because a list is really an array, or because there is some smart automatic boxing/unboxing.
+
+## Skulpt
+
+http://skulpt.org
+
+* Skulpt is implemented in JavaScript.
+* Skulpt list is not an array. 
+
+Not sure about the exact differences in approach between Brython and Skulpt.
+
+## py2js
+
+https://github.com/mattpap/py2js
+
+* PyScript started out with more or less this code.
+* PyScript is more JS-like. No boxing to create more real Python objects.
+
+## RapydScript
+
+http://rapydscript.pyjeon.com/
+
+* Rapydscript is not valid Python syntax, making it harder to embed in Python scripts.
+* Rapydscript is implemented in JS rather than Python.
+
+
+
