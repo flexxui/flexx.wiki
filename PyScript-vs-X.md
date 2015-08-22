@@ -1,5 +1,7 @@
 See also http://stromberg.dnsalias.org/~strombrg/pybrowser/python-browser.html
 
+I think the most notable distinction with all of the below is that in pyscript you can do `py2js(foo)`, and you get JS code that you can use anywhere. Most other python-to-js solutions require some sort of library and may depend on jquery and other deps.
+
 ## PyJS
 
 http://pyjs.org
@@ -31,6 +33,14 @@ http://skulpt.org
 * Skulpt list is not an array. 
 
 Not sure about the exact differences in approach between Brython and Skulpt.
+
+## Batavia
+
+https://github.com/pybee/batavia
+
+* Runs Python bytecode in a a VM in JS.
+* Is slow, but may become fast when the VM gets implemented in asm.js
+* Interacting with JS is not trivia.
 
 ## py2js
 
