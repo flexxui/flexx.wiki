@@ -27,10 +27,19 @@ Should have a good tokenizer, but would still need a parser.
 
 Is part of Python std lib, and pure Python. And only a tokenizer. I think this is also used in lib2to3.
 
+
 ### Baron 
+
+https://github.com/Psycojoker/baron
 
 Implements a Full Syntax Tree (FST) that allows writing back the code in exactly the same way. Currently no proper 3.x support though. Has an issue to maybe base on lib2to3.
 
+
+### Jedi
+
+https://github.com/davidhalter/jedi
+
+Uses modified version of tokenize and pgen2 (part of lib2to3). Seems to have good py3k support, but is aimed at supporting also broken code, and I read somewhere that expressions are only partly represented.
 
 ### lib2to3 
 
