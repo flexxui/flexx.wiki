@@ -43,6 +43,8 @@ Uses modified version of tokenize and pgen2 (part of lib2to3). Seems to have goo
 
 ### lib2to3 
 
+https://github.com/python/cpython/tree/master/Lib/lib2to3
+
 Is part of the Python std lib. Implements a pure Python ast parser. Documentation is sparse though.
 
 Some projects that make use of it: PyJS, https://github.com/google/yapf, ...
