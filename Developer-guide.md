@@ -12,9 +12,9 @@
 
 Each issue must have a `type` label and optionally some `tag` labels if they apply. Any issue other than `type: discussion` and `type: question` must have a milestone.
 
-For PR's there are special `PR` status labels (ready, paused, WIP) to allow the owner of the PR to clearly signal its status. If a PR is directly associated with an issue, it does not need any labels (other than perhaps the `PR` labels). If a PR is standalone, the same rules as for the issues apply.
+For PR's there are special `PR` status labels (ready, paused, WIP) to allow the owner of the PR to clearly signal its status. A PR must be "ready" before being merged. If a PR is directly associated with an issue, it does not need any labels (other than perhaps the `PR` labels). If a PR is standalone, the same rules as for the issues apply.
 
-As a rule of thumb, try to make sure that for each milestone and for each "tag" it should be easy to discover what has been done (and/or needs to be done), without seeing dubplicates.
+Each issue and each PR should have a milestone (for PR's its more of a "this code change is part of release x").
 
 ## Topical
 
