@@ -18,6 +18,7 @@ Flexx vs PyJS:
 * PyJS also has a sort of webruntime thing.
 * PyJS translates a whole script to standalone HTML/JS. Flexx allows one to write a (real) Python script (which runs at the server), and mix in PyScript code that is executed at the client. If written in the right way, the app can be exported to standalone HTML. In other words: Flexx is a Python gui toolkit, PyJS is not.
 
+## Transcript
 ## Brython
 
 http://www.brython.info/
@@ -42,19 +43,18 @@ https://github.com/pybee/batavia
 * Is slow, but may become fast when the VM gets implemented in asm.js
 * Interacting with JS is not trivia.
 
+## RapydScript
+
+http://rapydscript.pyjeon.com/
+
+* pre-compiler for JavaScript
+* Rapydscript is not valid Python syntax, making it harder to embed in Python scripts.
+* Rapydscript is implemented in JS rather than Python.
+
+
 ## py2js
 
 https://github.com/mattpap/py2js
 
 * PyScript started out with more or less this code.
 * PyScript is more JS-like. No boxing to create more real Python objects.
-
-## RapydScript
-
-http://rapydscript.pyjeon.com/
-
-* Rapydscript is not valid Python syntax, making it harder to embed in Python scripts.
-* Rapydscript is implemented in JS rather than Python.
-
-
-
