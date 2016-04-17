@@ -31,7 +31,7 @@ http://pyjs.org
 * PyJS does browser detection, eek!
 
 
-#### PySCript
+#### PyScript
 
 (this project)
 
