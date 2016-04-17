@@ -1,8 +1,5 @@
 This page provides an overview of approaches to run Python in the browser. This should help explain why we needed PyScript and how it relates to other solutions. 
 
-I think the most notable distinction with all of the below is that in pyscript you can do `py2js(foo)`, and you get JS code that you can use anywhere. Most other python-to-js solutions require some sort of library and may depend on jquery and other deps.
-
-
 
 ## Other overviews / resources
 
@@ -33,11 +30,6 @@ http://pyjs.org
 * PyJS produces bloated HTML output. Flexx can produce a single file.
 * PyJS does browser detection, eek!
 
-Flexx vs PyJS:
-
-* PyJS uses ajax to communicate between browser and Python (`flexx.app` uses a websocket).
-* PyJS also has a sort of webruntime thing.
-* PyJS translates a whole script to standalone HTML/JS. Flexx allows one to write a (real) Python script (which runs at the server), and mix in PyScript code that is executed at the client. If written in the right way, the app can be exported to standalone HTML. In other words: Flexx is a Python gui toolkit, PyJS is not.
 
 #### PySCript
 
