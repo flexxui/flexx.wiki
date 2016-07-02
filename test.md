@@ -1,0 +1,1 @@
+<iframe src="http://flexx.readthedocs.io/en/latest/ui/examples/splines.html" width="100" height="200">no iframe support?</iframe>
