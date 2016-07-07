@@ -55,7 +55,7 @@ Some projects that make use of it: PyJS, https://github.com/google/yapf, ...
 Project has not been maintained for years, but it translates the official Python grammar file to Ply's grammar. Would have to 'revive' this project though. 
 
 
-## Emscripten on Python's ast.c
+### Emscripten on Python's ast.c
 
 But then you'd want to separate it from the cPython lib. Should be possible, but may not be the easiest route.
 
