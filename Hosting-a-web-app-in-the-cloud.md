@@ -24,7 +24,7 @@ $ git clone https://github.com/zoofIO/flexx.git
 
 You can start a demo server using:
 ```
-$ python3 ~/flexx/ui/examples/serve_multipl1.py
+$ python3 ~/flexx/ui/examples/serve_multipl1.py --flexx-port=8080
 ```
 
 But that server will shutdown when you close the SSH connection.
