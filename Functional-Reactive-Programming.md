@@ -1,5 +1,7 @@
 # (Functional) Reactive Programming 
 
+*Edit: Flexx started out with an "event system" based on RP, but quite soon it became obvious that this does not work well for UI toolkits, and in particular breaks down for visualization tools. Flexx changed to a more classic event system with v0.4.*
+
 ### *what is it, and is it a good idea to drive Python GUI's?*
 
 TL;DR; In Reactive Programming (RP) data flows through your app via asynchronous signals. There are nodes that transform and/or combine these signals and optionally produce a new signal. The output signal of a node is cached to avoid unnecessary recalculation. In Functional RP nodes can be easily added to e.g. map, reduce, and filter signals. Changes in signals automatically propagate downstream. This makes a dev's live easier by avoiding callback spaghetti. Jump to the [pseudo code](#what-does-it-look-like).
