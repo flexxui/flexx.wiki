@@ -41,6 +41,8 @@ $ python3 -m flexx stop 8080
 
 ## Hosting on port 80
 
+I think you need to run this after each reboot.
+
 ```
 sudo iptables -t nat -A PREROUTING -p tcp --dport 80 -j REDIRECT --to-port 8080
 ```
