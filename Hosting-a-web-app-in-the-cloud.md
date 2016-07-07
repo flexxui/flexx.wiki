@@ -18,7 +18,7 @@ If you want the bleeding edge:
 $ python3 -m pip install tornado
 $ sudo apt-get install git-all
 $ git clone https://github.com/zoofIO/flexx.git
-``
+```
 
 ## Start hosting an app
 
