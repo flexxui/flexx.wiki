@@ -2,7 +2,7 @@
 
 ## Focus
 
-* We target Python 3 (and probably 2.7 via a translator)
+* We target Python 3 (and provide 2.7 support via a translation step)
 * We also support Pypy (and maybe Jython?)
 * Subpackages don't get imported unless needed
 * Subpackages should be as independent as possible
