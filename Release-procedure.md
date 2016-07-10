@@ -4,7 +4,7 @@ This page lists the steps for doing a release. In principle, we follow the princ
 
 * write release notes
 * check docs in `__init__.py`, `index.rst` and `README.md`
-* Test all examples on Chrome / Firefox / Edge
+* test all examples on Chrome / Firefox / Edge
 
 ### Release
 
