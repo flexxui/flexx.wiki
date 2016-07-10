@@ -3,12 +3,12 @@ This page lists the steps for doing a release. In principle, we follow the princ
 ### Pre release
 
 * write release notes
-* check docs in __init__.py, index.rst and README.md
+* check docs in `__init__.py`, `index.rst` and `README.md`
 * Test all examples on Chrome / Firefox / Edge
 
 ### Release
 
-* bump __version__
+* bump `__version__`
 * `git tag vx.y.z`
 * `git push vx.y.z`
 * trigger build on conda-forge
@@ -17,5 +17,5 @@ This page lists the steps for doing a release. In principle, we follow the princ
 
 ### After release
 
-* bump __version__ to `x.y.z-dev`
+* bump `__version__` to `x.y.z-dev`
 * spread the word
