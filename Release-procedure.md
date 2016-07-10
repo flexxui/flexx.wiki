@@ -2,20 +2,23 @@ This page lists the steps for doing a release. In principle, we follow the princ
 
 ### Pre release
 
-* write release notes
-* check docs in `__init__.py`, `index.rst` and `README.md`
-* test all examples on Chrome / Firefox / Edge
+* Check that all relevant issues/PR's are resolved.
+* Move remaining issues and PR's to newer milestone.
+* Write release notes.
+* Check docs in `__init__.py`, `index.rst` and `README.md`.
+* Test all examples on Chrome / Firefox / Edge.
 
 ### Release
 
-* bump `__version__`
+* Bump `__version__`.
 * `git tag vx.y.z`
 * `git push vx.y.z`
-* trigger build on conda-forge
+* Trigger build on conda-forge.
 * `python setup.py register`
 * `python setup.py sdist bdist_wheel --universal upload`
 
 ### After release
 
-* bump `__version__` to `x.y.z-dev`
-* spread the word
+* Bump `__version__` to `x.y.z-dev`.
+* Spread the word.
+* Prepare new milestones on Github.
