@@ -3,7 +3,7 @@ Resources for the talk on Flexx at Scipy 2016:
 * Slides: http://bit.ly/29HMzhI
 * Demo notebook: https://anaconda.org/almarklein/scipy-2016-demo/notebook
 * Demo app: http://flexx1.zoof.io/ColabPainting/
-* Video: Should appear soon at https://www.youtube.com/playlist?list=PLYx7XA2nY5Gf37zYZMw6OqGFRPjB1jCy6
+* Video: https://www.youtube.com/watch?v=kIPL3N2Xk_c&index=14&list=PLYx7XA2nY5Gf37zYZMw6OqGFRPjB1jCy6
 
 <br />
 
