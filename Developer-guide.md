@@ -28,3 +28,8 @@ Each issue and each PR should have a milestone (for PR's its more of a "this cod
 * Use a modern Python 3 syntax (e.g. `super().__init__()`)
 * We use flake8 with a few exceptions, most notably, we don't care too much about whitespace errors.
 * `ClassName.property_name`
+
+## Exceptions
+
+* Exceptions should be useful. If possible include a hint on how to fix the problem.
+* Exceptions related to `Model` or `Widget` classes should mention the model id `self.id`.
