@@ -20,5 +20,6 @@ This page lists the steps for doing a release. In principle, we follow the princ
 ### After release
 
 * Bump `__version__` to `x.y.z-dev`.
+* Post a comment in the NEWS issue.
 * Spread the word.
 * Prepare new milestones on Github.
